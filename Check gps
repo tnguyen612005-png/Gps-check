@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Kiểm tra vị trí</title>
+</head>
+<body>
+  <h2>Bấm "Cho phép" để kiểm tra vị trí</h2>
+  <div id="output"></div>
+
+  <script>
+    function sendLocation(lat, lon) {
+      document.getElementById("output").innerHTML = 
+        "Vĩ độ: " + lat + "<br>Kinh độ: " + lon;
+    }
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function(position) {
+        let lat = position.coords.latitude;
+        let lon = position.coords.longitude;
+        sendLocation(lat, lon);
+      }, function(error) {
+        document.getElementById("output").innerHTML = "Người dùng từ chối hoặc có lỗi.";
+      });
+    } else {
+      document.getElementById("output").innerHTML = "Trình duyệt không hỗ trợ định vị.";
+    }
+  </script>
+</body>
+</html>
